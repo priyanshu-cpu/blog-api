@@ -27,3 +27,27 @@ def test_home(client):
 
     assert response.status_code == 200
     assert response.json() == {"message": "Home"}
+
+
+def test_login_success(client, registered_user):
+    response = client.post("/login", json={
+        "username": registered_user["username"],
+        "password": registered_user["password"]
+    })
+
+    assert response.status_code == 200
+
+    token = response.json()
+
+    assert isinstance(token, str)
+
+    assert token != ""
+
+def test_login_wrong_pass(client, registered_user):
+    response = client.post("/login", json={
+        "username": registered_user["username"],
+        "password": "wrong-pass"
+    })
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "password is not correct!"
