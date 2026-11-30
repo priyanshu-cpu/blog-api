@@ -1,5 +1,14 @@
 import os
 from dotenv import load_dotenv
+
+load_dotenv()
+
+os.environ['DB_URL'] = os.environ['TEST_DATABASE_URL']
+
+# db_name = make_url(TEST_DATABASE_URL).database
+
+os.environ['SECRET_KEY'] = 'test-secret-key-for-testing-only'
+
 import pytest
 from pathlib import Path
 from sqlalchemy import create_engine
@@ -7,15 +16,8 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 from fastapi.testclient import TestClient
 
-load_dotenv()
 
-TEST_DATABASE_URL = os.environ['TEST_DATABASE_URL']
-
-# db_name = make_url(TEST_DATABASE_URL).database
-
-os.environ['SECRET_KEY'] = 'test-secret-key-for-testing-only'
-
-test_engine = create_engine(TEST_DATABASE_URL)
+test_engine = create_engine(os.environ['DB_URL'])
 
 from database import Base, get_db
 from main import app
